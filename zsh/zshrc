@@ -4,13 +4,13 @@ export ZSH=~/.oh-my-zsh
 
 ZSH_THEME="robbyrussell"
 
+# Load config files
+for config_file ($HOME/.dotfiles/zsh/*.zsh) source $config_file
+
 plugins=(
-  git z command-not-found vi-mode history-substring-search
+  git z command-not-found vi-mode history-substring-search zsh-ai
 )
 
 source $ZSH/oh-my-zsh.sh
 
-# Load config files
-for config_file ($HOME/.dotfiles/zsh/*.zsh) source $config_file
-
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+source <(fzf --zsh)

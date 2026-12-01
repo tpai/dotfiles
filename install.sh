@@ -81,6 +81,9 @@ if [ ! -d "$DOT" ]; then
   # Install oh-my-zsh
   sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" || true
 
+  # Install omz plugins
+  git clone https://github.com/matheusml/zsh-ai "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-ai"
+
   # Create zsh symlink
   ln -nfs "$DOT/zsh/zshrc" "$HOME/.zshrc"
 
