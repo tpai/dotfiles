@@ -148,6 +148,9 @@ else
   # Upgrade oh-my-zsh
   sh $ZSH/tools/upgrade.sh
 
+  # Upgrade omz plugins
+  git -C "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-ai" pull
+
   # Reset zsh symlink
   ln -nfs "$DOT/zsh/zshrc" "$HOME/.zshrc"
 
