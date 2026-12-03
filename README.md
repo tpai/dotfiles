@@ -5,7 +5,7 @@
 1. Run install script
 
    ```
-   sh -c "`curl -fsSL https://raw.githubusercontent.com/tpai/dotfiles/master/install.sh `"
+   bash -c "$(curl -fsSL https://raw.githubusercontent.com/tpai/dotfiles/master/install.sh)"
    ```
 
 2. Paste `tmux` into iTerm `Profiles > General > Command > Send text at start`
@@ -18,7 +18,7 @@
 ./install.sh
 ```
 
-Updates brew formulas, vim plugins and oh-my-zsh.
+Same script as installation: it installs anything missing and upgrades the rest (brew packages, oh-my-zsh, vim plugins, symlinks). Safe to re-run any time.
 
 ### Uninstall
 

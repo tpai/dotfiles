@@ -126,7 +126,8 @@ case "$1" in
     ;;
   cloud)
     if ! which az &> /dev/null; then
-      brew install azure-cli Azure/kubelogin/kubelogin
+      brew tap azure/kubelogin && brew trust --formula azure/kubelogin/kubelogin
+      brew install azure-cli azure/kubelogin/kubelogin
     fi
 
     if ! which aws &> /dev/null; then
@@ -140,12 +141,13 @@ case "$1" in
     ;;
   tf)
     if ! which terraform &> /dev/null; then
-      brew tap hashicorp/tap
+      brew tap hashicorp/tap && brew trust --formula hashicorp/tap/terraform
       brew install opentofu hashicorp/tap/terraform
 
       toggle_plugin 'hashivim/vim-hashicorp-tools' on
       nvim -c 'PlugInstall'
     else
+      brew trust --formula hashicorp/tap/terraform
       brew upgrade opentofu hashicorp/tap/terraform
 
       toggle_plugin 'hashivim/vim-hashicorp-tools' on
