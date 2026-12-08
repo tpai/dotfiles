@@ -13,4 +13,7 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
+# Re-apply personal aliases
+source $HOME/.dotfiles/zsh/aliases.zsh
+
 source <(fzf --zsh)
